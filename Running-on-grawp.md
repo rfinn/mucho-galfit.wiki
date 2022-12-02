@@ -1,6 +1,6 @@
 # Setting up to run (first time)
 
-* log in
+* log in to grawp
 
 ```
 module load gnu9
@@ -40,5 +40,54 @@ git pull
 
 ```
 cd /mnt/astrophysics/rfinn/muchogalfit-output/
+python3 ~/github/mucho-galfit/parallel/run1galfit.py VFID0077
 
+```
+
+# Run on in parallel on a subsample
+
+```
+rfinn@grawp:/mnt/astrophysics/rfinn/muchogalfit-output> python3 ~/github/mucho-galfit/parallel/mksbatchfile.py --help
+usage: mksbatchfile.py [-h] [--wavelength WAVELENGTH] [--testsample] [--submit]
+
+Program to create bash script to run galfit in parallel. This uses the array option in slurm so that the
+processes are associated with the same process id, rather than submitting a bunch of individual jobs. The script
+can be submitted by setting the --submit flag.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --wavelength WAVELENGTH
+                        Wavelength of images to analyze
+  --testsample          Set this option to submit a script with a test sample of 10 galaxies to slurm. Default is
+                        false. You can check output JOB_{scriptid}.sh. If everything looks good, then add submit
+                        flag.
+  --submit              Set this option to submit the script to slurm. Default is false. You can check output
+                        JOB_{scriptid}.sh. If everything looks good, then add submit flag.
+rfinn@grawp:/mnt/astrophysics/rfinn/muchogalfit-output> 
+
+```
+
+```
+~/github/mucho-galfit/parallel/mksbatchfile.py --wavelength W3 --testsample
+
+```
+
+This should create JOB_VFIDall-W3.sh in /mnt/astrophysics/rfinn/muchogalfit-output.  Check the file to make sure it looks ok.
+
+To submit the test sample:
+```
+python3 ~/github/mucho-galfit/parallel/mksbatchfile.py --wavelength W3 --testsample --submit
+```
+
+This will create a batch job and it will tell you the id.  
+
+
+You can check on the process of the jobs using
+```
+squeue
+```
+
+And cancel the job if needed using
+```
+scancel
 ```
