@@ -45,6 +45,12 @@ python3 ~/github/mucho-galfit/parallel/run1galfit.py VFID0077
 
 ```
 
+# Create the input list of directories
+
+```
+
+```
+
 # Run on in parallel on a subsample
 
 ```
