@@ -40,6 +40,7 @@ git pull
 
 ```
 cd /mnt/astrophysics/rfinn/muchogalfit-output/
+module load gnu9
 module load Python3
 python3 ~/github/mucho-galfit/parallel/run1galfit.py VFID0077 W3
 
@@ -98,3 +99,17 @@ And cancel the job if needed using
 ```
 scancel
 ```
+
+# Run the full sample
+If the above tests work ok, then you can run the full sample with:
+```
+python3 ~/github/mucho-galfit/parallel/mksbatchfile.py --wavelength W3  --submit
+```
+And then follow with other bandpasses.
+
+# Timing Data
+The following are estimates of the time it takes to run the full sample on grawp.
+
+| Bandpass | Start Time | End Time | dt |
+|----------|------------|----------|----|
+| W3 | | |
