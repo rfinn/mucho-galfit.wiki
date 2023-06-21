@@ -42,4 +42,10 @@ python3 ~/github/mucho-galfit/parallel/mksbatchfilemasks.py --testsample --submi
 python3 ~/github/mucho-galfit/parallel/mksbatchfilemasks.py --submit
 ```
 
+# Clean up log files
+
+```
+mkdir job-masks
+mv job.out.* job-masks/.
+```
 
