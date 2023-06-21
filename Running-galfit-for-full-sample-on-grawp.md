@@ -120,7 +120,7 @@ The following are estimates of the time it takes to run the full sample on grawp
 |----------|------------|----------|----|
 | masks | 12:21 | <12:28| 8 min|
 | W3 |12:33 |12:41 |  8 min |
-| r | 12:47| |
+| r | 12:47|  13:04| < 17 min |
 | W4 | | |
 | W1 | | |
 | W2 | | |
