@@ -41,7 +41,7 @@ git pull
 ```
 cd /mnt/astrophysics/rfinn/muchogalfit-output/
 module load Python3
-python3 ~/github/mucho-galfit/parallel/run1galfit.py VFID0077
+python3 ~/github/mucho-galfit/parallel/run1galfit.py VFID0077 W3
 
 ```
 
