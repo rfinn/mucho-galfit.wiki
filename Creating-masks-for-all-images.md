@@ -28,12 +28,12 @@ Had to update code to work around not having ginga...  all good now
 # Run a test sample
 
 ```
-python3 ~/rfinn/github/mucho-galfit/parallel/mksbatchfilemasks.py --testsample
+python3 ~/github/mucho-galfit/parallel/mksbatchfilemasks.py --testsample
 ```
 
 Check the script.  If all is ok, then run:
 ```
-python3 ~/rfinn/github/mucho-galfit/parallel/mksbatchfilemasks.py --testsample --submit
+python3 ~/github/mucho-galfit/parallel/mksbatchfilemasks.py --testsample --submit
 ```
 
 
