@@ -36,4 +36,10 @@ Check the script.  If all is ok, then run:
 python3 ~/github/mucho-galfit/parallel/mksbatchfilemasks.py --testsample --submit
 ```
 
+# Run full sample
+
+```
+python3 ~/github/mucho-galfit/parallel/mksbatchfilemasks.py --submit
+```
+
 
