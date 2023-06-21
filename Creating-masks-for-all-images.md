@@ -22,3 +22,18 @@ cd /mnt/astrophysics/muchogalfit-output
 ```
 python3 /home/siena.edu/rfinn/github/halphagui/mask1galaxy.py VFID0748
 ```
+
+Had to update code to work around not having ginga...  all good now
+
+# Run a test sample
+
+```
+python3 ~/rfinn/github/mucho-galfit/parallel/mksbatchfilemasks.py --testsample
+```
+
+Check the script.  If all is ok, then run:
+```
+python3 ~/rfinn/github/mucho-galfit/parallel/mksbatchfilemasks.py --testsample --submit
+```
+
+
