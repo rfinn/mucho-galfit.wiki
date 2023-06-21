@@ -105,6 +105,12 @@ If the above tests work ok, then you can run the full sample with:
 ```
 python3 ~/github/mucho-galfit/parallel/mksbatchfile.py --wavelength W3  --submit
 ```
+
+Clean up the job files
+```
+mkdir job-W3
+mv job.* job-W3/.
+```
 And then follow with other bandpasses.
 
 # Timing Data
