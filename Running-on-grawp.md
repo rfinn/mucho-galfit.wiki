@@ -112,7 +112,7 @@ The following are estimates of the time it takes to run the full sample on grawp
 
 | Bandpass | Start Time | End Time | dt |
 |----------|------------|----------|----|
-| W3 | | |
+| W3 |11:43 | |
 | r | | |
 | W4 | | |
 | W1 | | |
