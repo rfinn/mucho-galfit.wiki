@@ -51,7 +51,7 @@ NEVERMIND - I run this command in ```mksbatchfile.py```.
 ls -d VFID???? > Dirs.txt
 ```
 
-# Run on in parallel on a subsample
+# Run in parallel on a subsample
 
 ```
 rfinn@grawp:/mnt/astrophysics/rfinn/muchogalfit-output> python3 ~/github/mucho-galfit/parallel/mksbatchfile.py --help
