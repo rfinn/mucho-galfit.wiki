@@ -46,7 +46,7 @@ python3 ~/github/mucho-galfit/parallel/run1galfit.py VFID0077
 ```
 
 # Create the input list of directories
-
+NEVERMIND - I run this command in ```mksbatchfile.py```.
 ```
 ls -d VFID???? > Dirs.txt
 ```
