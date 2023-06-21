@@ -123,6 +123,6 @@ The following are estimates of the time it takes to run the full sample on grawp
 | r | 12:47|  13:04| < 17 min |
 | W1 |13:12 | 13:21| 9 min |
 | W2 | 13:31| 13:40| 9 min |
-| W4 |15:05 | |
+| W4 |15:05 | 15:31| 26 min (other jobs were running) |
 | g | | |
 | z | | |
