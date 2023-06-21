@@ -75,7 +75,7 @@ rfinn@grawp:/mnt/astrophysics/rfinn/muchogalfit-output>
 ```
 
 ```
-~/github/mucho-galfit/parallel/mksbatchfile.py --wavelength W3 --testsample
+python3 ~/github/mucho-galfit/parallel/mksbatchfile.py --wavelength W3 --testsample
 
 ```
 
