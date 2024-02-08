@@ -1,3 +1,9 @@
+# Updating Workflow
+
+
+*Update* the maskwrapper.py code now queries the GAIA catalog for each source.  This means we can no longer run it on grawp because grawp won't allow a web query.
+
+* I emailed Ryan to see if we can mount astrophysics on draco.  I can then run the masking code on draco, and run galfit on grawp once the masking is complete.
 
 # Running from grawp
 
