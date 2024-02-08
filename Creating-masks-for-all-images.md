@@ -16,8 +16,9 @@ module load Python3
 ### moving to the directory
 Just updated to run in parallel using ```mksbatchfilemasks.py```
 
+On grawp, the output directory is:
 ```
-cd /mnt/astrophysics/muchogalfit-output 
+cd /mnt/astrophysics/rfinn/muchogalfit-output 
 ```
 
 The worker code for this is housed in the halphagui repo because it uses the maskwrapper.py program from there.
