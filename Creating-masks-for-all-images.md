@@ -1,6 +1,13 @@
 
 # Running from grawp
 
+### loading modules
+```
+module load gnu9
+module load Python3
+```
+
+### moving to the directory
 Just updated to run in parallel using ```mksbatchfilemasks.py```
 
 ```
