@@ -27,7 +27,7 @@ The worker code for this is housed in the halphagui repo because it uses the mas
 
 
 ```
-cd /mnt/astrophysics/muchogalfit-output 
+cd /mnt/astrophysics/rfinn/muchogalfit-output 
 ```
 
 ```
