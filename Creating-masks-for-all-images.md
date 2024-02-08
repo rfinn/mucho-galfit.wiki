@@ -5,6 +5,10 @@
 
 * I emailed Ryan to see if we can mount astrophysics on draco.  I can then run the masking code on draco, and run galfit on grawp once the masking is complete.
 
+* I just tested, and on mask worked ok.  Not sure if gaia catalogs are there already, or if we ran masking previously on the virgo vms.
+
+* Need to pass ellipse parameters into maskwrapper, so will need to access john's phot file
+
 # Running from grawp
 
 ### loading modules
