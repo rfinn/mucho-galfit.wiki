@@ -9,6 +9,9 @@
 
 * Need to pass ellipse parameters into maskwrapper, so will need to access john's phot file
 
+
+Oddly, this runs fine on grawp.  Maybe this is b/c I previously downloaded the gaia catalogs?  or is it just using the bright star catalogs?  need to check on this.  ideally, I would run this on draco instead, but I need to be able to mount the astrophysics drive from draco.
+
 # Running from grawp
 
 ### loading modules
@@ -63,6 +66,12 @@ python3 ~/github/mucho-galfit/parallel/mksbatchfilemasks.py --submit
 mkdir job-masks
 mv job.out.* job-masks/.
 ```
+
+
+# Alternate method for running in parallel
+I am not sure what was going wrong, but something seems to be set up differently in the environment when I try to run the code with sbatch.  I executed the program using `parallel` instead.  This is definitely not ideal, especially on the HPC.  Would be better to run with `parallel` on draco, but I first need to be able to mount the astrophysics drive from draco.  I emailed Ryan and Angelo to see if they can tell me how to do that.
+
+
 
 # What about images in groups?
 
