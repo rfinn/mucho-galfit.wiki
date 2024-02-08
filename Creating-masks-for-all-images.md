@@ -46,3 +46,6 @@ mkdir job-masks
 mv job.out.* job-masks/.
 ```
 
+# What about images in groups?
+
+TODO: This will not create the masks for images in groups.  Need to revisit this!
