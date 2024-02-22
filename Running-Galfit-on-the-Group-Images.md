@@ -15,6 +15,15 @@ would select all the primary group members.  You could then construct the direct
 {GALAXY}_GROUP
 ```
 
+# Running galfit
+
+Run `makesbatchgroups.py`
+
+This runs `run1galfitgroup.py` on all the targets in "groupPrimaryVFID.txt".
+
+```
+python ~/github/mucho-galfit/parallel/makesbatchgroups.py
+```
 # UNDER CONSTRUCTION
 
 JM's phot file has a list of the parent image for each galaxy, so we could figure out in a smart way which are part of groups.
