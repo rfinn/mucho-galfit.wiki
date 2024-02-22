@@ -1,3 +1,20 @@
+# Identify Groups
+
+program `getgalaxygroups.py` identifies the galaxies that are in a group.  This has to be run after `run1galfit.py` because it is looking for directories that have no output files.  It then looks to see if there is a `{GALAXY}_GROUP` folder.  If there is, then this is a primary group member.  If not, it is in another group.
+
+The program saves the file
+
+This should be redone to use JM's photometry table.  Specifically, the `PARENT` extension identifies if the galaxy is in a group.  For example:
+
+```
+(GROUP_MULT > 1) && GROUP_PRIMARY
+```
+would select all the primary group members.  You could then construct the directory name using:
+
+```
+{GALAXY}_GROUP
+```
+
 # UNDER CONSTRUCTION
 
 JM's phot file has a list of the parent image for each galaxy, so we could figure out in a smart way which are part of groups.
