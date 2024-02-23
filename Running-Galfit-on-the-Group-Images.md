@@ -19,7 +19,10 @@ would select all the primary group members.  You could then construct the direct
 
 Run `makesbatchgroups.py`
 
-This runs `run1galfitgroup.py` on all the targets in "groupPrimaryVFID.txt".
+Run this in the output directory that has a subfolder for each galaxy.
+  `/mnt/astrophysics/rfinn/muchogalfit-output`.
+
+This creates a slurm script to run `run1galfitgroup.py` on all the targets in "groupPrimaryVFID.txt".
 
 Run on r-band data first so that it can make the masks from these images.  The masks will be reprojected on the WISE footprint when running on WISE afterwards.
 ```
