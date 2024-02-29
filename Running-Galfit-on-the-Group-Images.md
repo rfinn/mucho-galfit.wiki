@@ -1,3 +1,7 @@
+# Overview
+
+John Moustakas creates "group" images for galaxies that are located near each other on the sky.  These need to be handled differently in galfit.  Basically, we run galfit simultaneously on all of the Virgo Filament Survey galaxies that are contained within the FOV.
+
 # Identify Groups
 
 program `getgalaxygroups.py` identifies the galaxies that are in a group.  This has to be run after `run1galfit.py` because it is looking for directories that have no output files.  It then looks to see if there is a `{GALAXY}_GROUP` folder.  If there is, then this is a primary group member.  If not, it is in another group.
