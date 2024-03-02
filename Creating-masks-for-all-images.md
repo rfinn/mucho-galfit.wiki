@@ -56,7 +56,9 @@ conda activate virgo
 parallel --eta python ~/github/mucho-galfit/run1maskgroup.py :::: groupPrimaryVFID.txt
 ```
 
+### Timing Info 2024-03-02
 
+* Started around 18:33
 
 
 # Notes
