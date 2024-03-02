@@ -41,7 +41,7 @@ parallel --eta python /home/siena.edu/rfinn/github/halphagui/mask1galaxy.py ::::
 
 
 ```
-python ~/github/halphagui/run1maskgroup.py VFID0711
+python ~/github/mucho-galfit/parallel/run1maskgroup.py VFID0711
 ```
 
 Had to update code to work around not having ginga...  all good now
