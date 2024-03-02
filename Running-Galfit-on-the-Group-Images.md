@@ -30,7 +30,7 @@ This creates a slurm script to run `run1galfitgroup.py` on all the targets in "g
 
 Run on r-band data first so that it can make the masks from these images.  The masks will be reprojected on the WISE footprint when running on WISE afterwards.
 ```
-python ~/github/mucho-galfit/parallel/makesbatchgroups.py --wavelength r --testsample --submit
+python ~/github/mucho-galfit/parallel/mksbatchgroups.py --wavelength r --testsample --submit
 ```
 # UNDER CONSTRUCTION
 
