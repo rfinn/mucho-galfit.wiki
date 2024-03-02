@@ -45,18 +45,21 @@ parallel --eta python /home/siena.edu/rfinn/github/halphagui/mask1galaxy.py ::::
 python ~/github/mucho-galfit/parallel/run1maskgroup.py VFID0711
 ```
 
-Had to update code to work around not having ginga...  all good now
 
 ### Run full sample
 
+```
+conda activate virgo
+```
 
 ```
-parallel --eta python /home/siena.edu/rfinn/github/halphagui/mask1galaxy.py :::: Dirs.txt
+parallel --eta python ~/github/mucho-galfit/run1maskgroup.py :::: groupPrimaryVFID.txt
 ```
 
 
 
 
+# Notes
 
 *Update* the maskwrapper.py code now queries the GAIA catalog for each source.  This means we can no longer run it on grawp because grawp won't allow a web query.
 
