@@ -1,10 +1,9 @@
 # Updating Workflow
-
+* *Update* the maskwrapper.py code now queries the GAIA catalog for each source.  This means we can no longer run it on grawp because grawp won't allow a web query.
 * Ryan was able to get astrophysics drive mounted on draco, so I will run the masking from there so that the routine can query the gaia catalogs.
-
 * Need to make sure that the masks will overwrite.
-
 * The worker scripts are `mask1galaxy.py`, which is stored in the [halphagui repository](https://github.com/rfinn/halphagui).
+
 
 # Create r-band masks for single images (non groups)
 
@@ -57,24 +56,18 @@ parallel --eta python ~/github/mucho-galfit/run1maskgroup.py :::: groupPrimaryVF
 ```
 
 ### Timing Info 2024-03-02
-
+* 93 groups total
 * Started around 18:33
+* 56 completed at 18:38 (AVG = 7.8 s)
+* 72 completed at 18:41 (AVG = 8.7 s)
+
+### Missing Galaxies
+Need to write a script to identify missing galaxies.
+
+* NGC5566_GROUP-custom-image-r.fits
 
 
-# Notes
-
-*Update* the maskwrapper.py code now queries the GAIA catalog for each source.  This means we can no longer run it on grawp because grawp won't allow a web query.
-
-* I emailed Ryan to see if we can mount astrophysics on draco.  I can then run the masking code on draco, and run galfit on grawp once the masking is complete.
-
-* I just tested, and on mask worked ok.  Not sure if gaia catalogs are there already, or if we ran masking previously on the virgo vms.
-
-* Need to pass ellipse parameters into maskwrapper, so will need to access john's phot file
-
-
-Oddly, this runs fine on grawp.  Maybe this is b/c I previously downloaded the gaia catalogs?  or is it just using the bright star catalogs?  need to check on this.  ideally, I would run this on draco instead, but I need to be able to mount the astrophysics drive from draco.
-
-# Running from grawp
+# Old Notes for Running from grawp
 
 ### loading modules
 ```
