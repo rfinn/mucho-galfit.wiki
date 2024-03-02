@@ -26,6 +26,7 @@ python ~/github/halphagui/mask1galaxy.py VFID0748
 ### Timing information from 2024-03-02
 * Started at 13:07
 * Finished 4000/67XX by 13:28
+* Finished all by 13:48 (didn't catch the exact time, could be ~5-10 min less)
 
 
 ### Run the full sample
