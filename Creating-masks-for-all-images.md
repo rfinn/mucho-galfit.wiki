@@ -23,7 +23,9 @@ cd /mnt/astrophysics/muchogalfit-output
 python ~/github/halphagui/mask1galaxy.py VFID0748
 ```
 
-Started at 13:07 on 2024-03-02.
+### Timing information from 2024-03-02
+* Started at 13:07
+* Finished 4000/67XX by 13:28
 
 
 ### Run the full sample
