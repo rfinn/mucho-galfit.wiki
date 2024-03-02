@@ -6,6 +6,51 @@
 
 * The worker scripts are `mask1galaxy.py`, which is stored in the [halphagui repository](https://github.com/rfinn/halphagui).
 
+# Create r-band masks for single images (non groups)
+
+### Test one galaxy on draco
+
+```
+conda activate virgo
+```
+
+Move to output directory:
+```
+cd /mnt/astrophysics/muchogalfit-output 
+```
+
+```
+python ~/github/halphagui/mask1galaxy.py VFID0748
+```
+
+### Run the full sample
+
+```
+parallel --eta python /home/siena.edu/rfinn/github/halphagui/mask1galaxy.py :::: Dirs.txt
+```
+
+# Create r-band masks for group images
+
+
+### Test one galaxy
+
+
+```
+python ~/github/halphagui/run1maskgroup.py VFID0711
+```
+
+Had to update code to work around not having ginga...  all good now
+
+### Run full sample
+
+
+```
+parallel --eta python /home/siena.edu/rfinn/github/halphagui/mask1galaxy.py :::: Dirs.txt
+```
+
+
+
+
 
 *Update* the maskwrapper.py code now queries the GAIA catalog for each source.  This means we can no longer run it on grawp because grawp won't allow a web query.
 
