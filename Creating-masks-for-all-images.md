@@ -26,7 +26,9 @@ python ~/github/halphagui/mask1galaxy.py VFID0748
 * Started at 13:07
 * Finished 4000/67XX by 13:28
 * Finished all by 13:48 (didn't catch the exact time, could be ~5-10 min less)
+* Average time = 0.36 s 
 
+TOTAL TIME = (0.36s) * 6780 = 40.68 min
 
 ### Run the full sample
 
