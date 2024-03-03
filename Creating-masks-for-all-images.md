@@ -62,6 +62,9 @@ parallel --eta python ~/github/mucho-galfit/run1maskgroup.py :::: groupPrimaryVF
 * 72 completed at 18:41 (AVG = 8.7 s)
 * 84 completed at 18:49 (AVG = 13.31 s) - handful of biggies that are sucking up all the time, I guess
 * 92 completed at 19:01 (AVG = 19.92 s) - M51 left???  M87?
+* 93 completed at 19:04 (AVG = 21.15 s)
+
+TOTAL TIME: 32.78 min
 
 ### Missing Galaxies
 Need to write a script to identify missing galaxies.
