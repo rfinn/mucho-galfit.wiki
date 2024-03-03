@@ -21,6 +21,8 @@ would select all the primary group members.  You could then construct the direct
 
 # Running galfit
 
+The worker program is `run1galfitgroup.py`.  
+
 Run `makesbatchgroups.py`
 
 Run this in the output directory that has a subfolder for each galaxy.
@@ -31,6 +33,15 @@ This creates a slurm script to run `run1galfitgroup.py` on all the targets in "g
 Run on r-band data first so that it can make the masks from these images.  The masks will be reprojected on the WISE footprint when running on WISE afterwards.
 ```
 python ~/github/mucho-galfit/parallel/mksbatchgroups.py --wavelength r --testsample --submit
+```
+
+
+# TESTING
+
+On linux laptop, I am testing in `~/research/Virgo/muchogalfit/group_mask`.
+
+```
+conda activate havirgo
 ```
 # UNDER CONSTRUCTION
 
