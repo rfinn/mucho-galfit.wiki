@@ -8,7 +8,7 @@ program `getgalaxygroups.py` identifies the galaxies that are in a group.  This 
 
 The program saves the file
 
-This should be redone to use JM's photometry table.  Specifically, the `PARENT` extension identifies if the galaxy is in a group.  For example:
+**TODO:** This should be redone to use JM's photometry table.  Specifically, the `PARENT` extension identifies if the galaxy is in a group.  For example:
 
 ```
 (GROUP_MULT > 1) && GROUP_PRIMARY
