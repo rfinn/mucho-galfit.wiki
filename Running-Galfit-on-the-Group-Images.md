@@ -30,11 +30,12 @@ On draco, move to output directory:
 cd /mnt/astrophysics/muchogalfit-output
 ```
 
-
-
+Then run code on one group.
 ```
 python ~/github/mucho-galfit/parallel/run1galfitgroup.py VFID0711 W1
 ```
+
+
 ### Test script
 
 
