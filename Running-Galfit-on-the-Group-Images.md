@@ -23,6 +23,23 @@ would select all the primary group members.  You could then construct the direct
 
 The worker program is `run1galfitgroup.py`.  
 
+### Test one one galaxy
+
+On draco, move to output directory:
+```
+cd /mnt/astrophysics/muchogalfit-output
+```
+
+
+
+```
+python ~/github/mucho-galfit/parallel/run1galfitgroup.py VFID0711 W1
+```
+### Test script
+
+
+
+
 Run `makesbatchgroups.py`
 
 Run this in the output directory that has a subfolder for each galaxy.
