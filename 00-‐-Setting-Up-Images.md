@@ -3,7 +3,7 @@
 * Made a script `setup_galfit.py` that will create a directory for each `PRIMARY` galaxy and funpack the images into this directory.
 * The output directory is /mnt/astrophysics/muchogalfit-output/
 
-### to test
+### To test
 ```
  parallel --eta python ~/github/mucho-galfit/setup_galfit.py ::: {0..1}
 ```
