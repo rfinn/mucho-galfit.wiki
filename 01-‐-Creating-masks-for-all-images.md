@@ -49,7 +49,12 @@ parallel --eta python ~/github/mucho-galfit/parallel/run1maskgroup.py :::: Prima
 
 ### Timing Info 2024-03-05
 * running on all primary galaxies
-* this will take about a half hour to complete?
+* this takes about a half hour (32.7 min) to complete
+
+
+```
+ETA: 0s Left: 0 AVG: 0.31s  local:0/6323/100%/0.3s 
+```
 
 
 
@@ -59,18 +64,6 @@ parallel --eta python ~/github/mucho-galfit/parallel/run1maskgroup.py :::: Prima
 
 
 
-
-
-### Timing Info 2024-03-02 when running on primaries with more than 1 galaxy
-* 93 groups total
-* Started around 18:33
-* 56 completed at 18:38 (AVG = 7.8 s)
-* 72 completed at 18:41 (AVG = 8.7 s)
-* 84 completed at 18:49 (AVG = 13.31 s) - handful of biggies that are sucking up all the time, I guess
-* 92 completed at 19:01 (AVG = 19.92 s) - M51 left???  M87?
-* 93 completed at 19:04 (AVG = 21.15 s)
-
-TOTAL TIME: 32.78 min
 
 ### Missing Galaxies
 Need to write a script to identify missing galaxies.
@@ -79,28 +72,7 @@ Need to write a script to identify missing galaxies.
 
 
 # OUTDATED
-# Create r-band masks for single images (non groups)
 
-
-
-
-```
-python ~/github/halphagui/mask1galaxy.py VFID0748
-```
-
-### Timing information from 2024-03-02
-* Started at 13:07
-* Finished 4000/67XX by 13:28
-* Finished all by 13:48 (didn't catch the exact time, could be ~5-10 min less)
-* Average time = 0.36 s 
-
-TOTAL TIME = (0.36s) * 6780 = 40.68 min
-
-### Run the full sample
-
-```
-parallel --eta python /home/siena.edu/rfinn/github/halphagui/mask1galaxy.py :::: Dirs.txt
-```
 
 # Old Notes for Running from grawp
 
