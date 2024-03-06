@@ -23,7 +23,7 @@ python ~/github/mucho-galfit/parallel/mksbatchgroups.py --wavelength W1 --submit
 |----|----|--|
 |W1 | 9:12 PM | |
 |W2 |  | |
-|W3 | 9:12 PM | |
+|W3 | | |
 |W4 || |
 |g|| |
 |r || |
