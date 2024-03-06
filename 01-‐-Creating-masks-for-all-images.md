@@ -9,9 +9,27 @@
 
 # Create r-band masks for group images
 
+NOTE: as of 2024-Mar-05, all of the primary galaxies are treated the same way.  The masking routine looks for all galaxies in the FOV.
 
-### Test one galaxy
+### Test one galaxy on draco
 
+Make sure repositories are up to date:
+```
+cd ~/github/muchogalfit-output
+git pull
+cd ~/github/halphagui
+git pull
+```
+
+Set up python:
+```
+conda activate virgo
+```
+
+Move to output directory:
+```
+cd /mnt/astrophysics/muchogalfit-output 
+```
 
 ```
 python ~/github/mucho-galfit/parallel/run1maskgroup.py VFID0711
@@ -48,25 +66,7 @@ Need to write a script to identify missing galaxies.
 # OUTDATED
 # Create r-band masks for single images (non groups)
 
-### Test one galaxy on draco
 
-Make sure repositories are up to date:
-```
-cd ~/github/muchogalfit-output
-git pull
-cd ~/github/halphagui
-git pull
-```
-
-Set up python:
-```
-conda activate virgo
-```
-
-Move to output directory:
-```
-cd /mnt/astrophysics/muchogalfit-output 
-```
 
 
 ```
