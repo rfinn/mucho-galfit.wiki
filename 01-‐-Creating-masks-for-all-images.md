@@ -7,7 +7,7 @@
 
 
 
-# Create r-band masks for group images
+# Create r-band ans WISE masks for group images
 
 NOTE: as of 2024-Mar-05, all of the primary galaxies are treated the same way.  The masking routine looks for all galaxies in the FOV.
 
