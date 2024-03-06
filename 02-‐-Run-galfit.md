@@ -12,7 +12,7 @@ python ~/github/mucho-galfit/parallel/run1galfitgroup.py VFID0077 W3
 ```
 
 
-# Running galfit
+# Running galfit on a test sample
 
 The worker program is `run1galfitgroup.py`.  
 
