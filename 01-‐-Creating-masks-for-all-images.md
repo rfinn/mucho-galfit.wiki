@@ -5,36 +5,7 @@
 * The worker scripts are `mask1galaxy.py`, which is stored in the [halphagui repository](https://github.com/rfinn/halphagui).
 
 
-# Create r-band masks for single images (non groups)
 
-### Test one galaxy on draco
-
-```
-conda activate virgo
-```
-
-Move to output directory:
-```
-cd /mnt/astrophysics/muchogalfit-output 
-```
-
-```
-python ~/github/halphagui/mask1galaxy.py VFID0748
-```
-
-### Timing information from 2024-03-02
-* Started at 13:07
-* Finished 4000/67XX by 13:28
-* Finished all by 13:48 (didn't catch the exact time, could be ~5-10 min less)
-* Average time = 0.36 s 
-
-TOTAL TIME = (0.36s) * 6780 = 40.68 min
-
-### Run the full sample
-
-```
-parallel --eta python /home/siena.edu/rfinn/github/halphagui/mask1galaxy.py :::: Dirs.txt
-```
 
 # Create r-band masks for group images
 
@@ -73,6 +44,48 @@ Need to write a script to identify missing galaxies.
 
 * NGC5566_GROUP-custom-image-r.fits
 
+
+# OUTDATED
+# Create r-band masks for single images (non groups)
+
+### Test one galaxy on draco
+
+Make sure repositories are up to date:
+```
+cd ~/github/muchogalfit-output
+git pull
+cd ~/github/halphagui
+git pull
+```
+
+Set up python:
+```
+conda activate virgo
+```
+
+Move to output directory:
+```
+cd /mnt/astrophysics/muchogalfit-output 
+```
+
+
+```
+python ~/github/halphagui/mask1galaxy.py VFID0748
+```
+
+### Timing information from 2024-03-02
+* Started at 13:07
+* Finished 4000/67XX by 13:28
+* Finished all by 13:48 (didn't catch the exact time, could be ~5-10 min less)
+* Average time = 0.36 s 
+
+TOTAL TIME = (0.36s) * 6780 = 40.68 min
+
+### Run the full sample
+
+```
+parallel --eta python /home/siena.edu/rfinn/github/halphagui/mask1galaxy.py :::: Dirs.txt
+```
 
 # Old Notes for Running from grawp
 
