@@ -85,13 +85,22 @@ rm job.out*
 python ~/github/mucho-galfit/parallel/mksbatchgroups.py --wavelength W1 --submit
 ```
 
+Organize log files after the jobs are complete.
+```
+mkdir W1-jobs
+mv job.out* W1-jobs/.
+```
 ### Timing Information
 
 | Wavelength | Start Time | End Time |
 |----|----|--|
-|W1 | 9:12 PM | |
+|W1 | 9:12 PM | 9:20 PM  |
 |W2 |  | |
-|W3 | | |
+|W3 | 9:22 | |
 |W4 || |
 |g|| |
-|r || |
+|r | | |
+
+
+
+
