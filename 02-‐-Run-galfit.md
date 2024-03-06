@@ -13,3 +13,11 @@ python ~/github/mucho-galfit/parallel/run1galfitgroup.py VFID0077 W3
 
 # run on the full sample
 
+| Wavelength | Start Time | End Time |
+|----|----|--|
+|W1 | 9:12 PM | |
+|W2 |  | |
+|W3 | 9:12 PM | |
+|W4 || |
+|g|| |
+|r || |
