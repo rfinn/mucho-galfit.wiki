@@ -77,6 +77,8 @@ Organize log files after the jobs are complete.
 mkdir W1-jobs
 mv job.out* W1-jobs/.
 ```
+
+doh! forgot to clean up job.out files between W3 and r, so these will be a bit of a mess...
 ### Timing Information
 From 2024-Mar-05
 
@@ -84,10 +86,10 @@ From 2024-Mar-05
 |----|----|--|--|
 |W1 | 9:12 PM | 9:20 PM  | 8 min |
 |W2 |  | | |
-|W3 | 9:22 | 9:29 PM| 7 min|
-|W4 || |
-|g|| |
-|r | | |
+|W3 | 9:22 PM| 9:29 PM| 7 min|
+|W4 || | |
+|g|| | |
+|r |9:30 PM | | |
 
 
 
