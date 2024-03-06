@@ -36,17 +36,30 @@ python ~/github/mucho-galfit/parallel/run1maskgroup.py VFID0711
 ```
 
 
-### Run full sample
+### Run full sample on draco
+NOTE: we need to run this on draco b/c we are query the gaia server to get the positions of the stars on the FOV.
 
 ```
 conda activate virgo
 ```
 
 ```
-parallel --eta python ~/github/mucho-galfit/run1maskgroup.py :::: groupPrimaryVFID.txt
+parallel --eta python ~/github/mucho-galfit/parallel/run1maskgroup.py :::: PrimaryDirs.txt 
 ```
 
-### Timing Info 2024-03-02
+### Timing Info 2024-03-05
+* running on all primary galaxies
+
+
+
+
+
+
+
+
+
+
+### Timing Info 2024-03-02 when running on primaries with more than 1 galaxy
 * 93 groups total
 * Started around 18:33
 * 56 completed at 18:38 (AVG = 7.8 s)
