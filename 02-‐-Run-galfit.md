@@ -13,6 +13,12 @@ python ~/github/mucho-galfit/parallel/run1galfitgroup.py VFID0077 W3
 
 # run on the full sample
 
+```
+python ~/github/mucho-galfit/parallel/mksbatchgroups.py --wavelength W1 --submit
+```
+
+### Timing Information
+
 | Wavelength | Start Time | End Time |
 |----|----|--|
 |W1 | 9:12 PM | |
