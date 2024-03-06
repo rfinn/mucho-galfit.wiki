@@ -1,7 +1,8 @@
 # Overview
-* all primary targets are handled the same way
+* All primary targets are handled the same way.
+* The worker program is `run1galfitgroup.py`.  
 
-# Run on a test galaxy
+# Run on a test galaxy on draco
 On draco
 ```
 cd /mnt/astrophysics/muchogalfit-output
@@ -12,27 +13,13 @@ python ~/github/mucho-galfit/parallel/run1galfitgroup.py VFID0077 W3
 ```
 
 
-# Running galfit on a test sample
-
-The worker program is `run1galfitgroup.py`.  
-
-### Test one one galaxy
-
-On draco, move to output directory:
-```
-cd /mnt/astrophysics/muchogalfit-output
-```
-
-Then run code on one group.
-```
-python ~/github/mucho-galfit/parallel/run1galfitgroup.py VFID0711 W1
-```
+# Running galfit on a test sample on grawp
 
 
 ### Run a test script
 
 
-Run this in the output directory that has a subfolder for each galaxy:
+On grawp, run this in the output directory that has a subfolder for each galaxy:
 
 ```
 cd /mnt/astrophysics/rfinn/muchogalfit-output
@@ -91,6 +78,7 @@ mkdir W1-jobs
 mv job.out* W1-jobs/.
 ```
 ### Timing Information
+From 2024-Mar-05
 
 | Wavelength | Start Time | End Time |
 |----|----|--|
