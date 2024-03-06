@@ -49,7 +49,8 @@ parallel --eta python ~/github/mucho-galfit/parallel/run1maskgroup.py :::: Prima
 
 ### Timing Info 2024-03-05
 * running on all primary galaxies
-* starting on 19:33
+* this will take about a half hour to complete?
+
 
 
 
