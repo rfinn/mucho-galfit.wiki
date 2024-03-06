@@ -80,11 +80,11 @@ mv job.out* W1-jobs/.
 ### Timing Information
 From 2024-Mar-05
 
-| Wavelength | Start Time | End Time |
-|----|----|--|
-|W1 | 9:12 PM | 9:20 PM  |
-|W2 |  | |
-|W3 | 9:22 | |
+| Wavelength | Start Time | End Time | Delta |
+|----|----|--|--|
+|W1 | 9:12 PM | 9:20 PM  | 8 min |
+|W2 |  | | |
+|W3 | 9:22 | 9:29 PM| 7 min|
 |W4 || |
 |g|| |
 |r | | |
