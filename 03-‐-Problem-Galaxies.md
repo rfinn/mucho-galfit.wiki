@@ -9,8 +9,17 @@
 
 * no out1 file for  VFID0348
 * no out2 file for  VFID0348
+
+  - entire galaxy is masked
+  
+```
+python ~/github/halphagui/remove_from_mask.py  SDSSJ111702.13+631608.3-custom-image-r-mask.fits 103
+```
+  - VERY bright star at bottom, does not look like it was flagged as gaia
+
 * no out1 file for  VFID0638
 * no out2 file for  VFID0638
+
 * no out1 file for  VFID0672
 * no out2 file for  VFID0672
 * no out1 file for  VFID0876
