@@ -25,6 +25,10 @@ On grawp, run this in the output directory that has a subfolder for each galaxy:
 cd /mnt/astrophysics/rfinn/muchogalfit-output
 ```
 
+```
+module load Python3
+```
+
 Then run `mksbatchgroups.py`
 ```
 finn@grawp:/mnt/astrophysics/rfinn/muchogalfit-output> python ~/github/mucho-galfit/parallel/mksbatchgroups.py --help
