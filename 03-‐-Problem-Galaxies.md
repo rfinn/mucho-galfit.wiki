@@ -1,7 +1,12 @@
 # r-band failures
 
-* no out1 file for  VFID0073
-* no out2 file for  VFID0073
+
+* no out1 file for  VFID0073 
+* no out2 file for  VFID0073 
+  - updated mask to remove central object (gaia source :( )
+  - should hold sersic index fixed at n=4; still get num err for no convolution
+  - fixed mask, and now the convolved has no error but n=10!
+
 * no out1 file for  VFID0348
 * no out2 file for  VFID0348
 * no out1 file for  VFID0638
