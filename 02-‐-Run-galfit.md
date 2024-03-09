@@ -49,7 +49,7 @@ optional arguments:
 
 To run
 ```
-python ~/github/mucho-galfit/parallel/mkbatchgroup.py --wavelength W1 --testsample
+python ~/github/mucho-galfit/parallel/mksbatchgroup.py --wavelength W1 --testsample
 ```
 
 This creates a slurm script to run `run1galfitgroup.py` on all the targets in "PrimaryDirs.txt".
