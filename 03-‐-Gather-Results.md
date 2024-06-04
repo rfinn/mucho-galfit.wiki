@@ -1,7 +1,8 @@
 # Gather output for each filter
 
 Run this from draco `/mnt/astrophysics/muchogalfit-output`
-.```
+
+```
 python ~/github/mucho-galfit/gather_all_output_params.py r > r_failures
 ```
 
