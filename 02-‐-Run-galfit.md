@@ -86,7 +86,8 @@ mv job.out* W1-jobs/.
 
 doh! forgot to clean up job.out files between W3 and r, so these will be a bit of a mess...
 ### Timing Information
-From 2024-Mar-05
+
+#### From 2024-Mar-05
 
 | Wavelength | Start Time | End Time | Delta |
 |----|----|--|--|
@@ -97,7 +98,7 @@ From 2024-Mar-05
 |g|| | |
 |r |9:30 PM | | |
 
-From 2024-Jun-04
+#### From 2024-Jun-04
 
 This is running with free and fixed BA, so should take twice as long.
 
