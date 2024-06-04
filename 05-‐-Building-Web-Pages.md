@@ -19,7 +19,7 @@ This will make the output in `/data-pool/Halpha/html_dev/galfit`
 ### Timing Information
 
 ```
-ETA
+ETA: 0s Left: 0 AVG: 0.18s  local:0/6323/100%/0.2s
 ```
 
 # Build Index Page
