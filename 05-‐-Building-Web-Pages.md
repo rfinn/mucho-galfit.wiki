@@ -16,6 +16,12 @@ Then run the webpage builder using parallel
 
 This will make the output in `/data-pool/Halpha/html_dev/galfit`
 
+### Timing Information
+
+```
+ETA
+```
+
 # Build Index Page
 ```
 cd /data-pool/Halpha/html_dev/galfit
