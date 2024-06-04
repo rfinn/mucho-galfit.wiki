@@ -60,6 +60,8 @@ This creates a slurm script to run `run1galfitgroup.py` on all the targets in "P
 python ~/github/mucho-galfit/parallel/mksbatchgroups.py --wavelength W1 --testsample --submit
 ```
 
+**NOTE:**  when submitting a wavelength with 'W', the script will run galfit a second time while holding the BA and PA fixed at the r-band values.  So there is no need to run this again for fixing the BA and PA.
+
 Check output from the test sample:
 ```
 ls -lth job.out.*
