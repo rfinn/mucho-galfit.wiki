@@ -99,10 +99,12 @@ From 2024-Mar-05
 
 From 2024-Jun-04
 
+This is running with free and fixed BA, so should take twice as long.
+
 | Wavelength | Start Time | End Time | Delta |
 |----|----|--|--|
-|W1 | 11:17 AM |   |  min |
-|W3 | | |  min|
+|W1 | 11:17 AM |  11:37 AM | 20 min |
+|W3 | 11:39 AM| |  min|
 |r |N/A | | |
 
 
