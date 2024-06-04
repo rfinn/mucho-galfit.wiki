@@ -11,7 +11,7 @@ ls -d VFID???? > vfids.txt
 Then run the webpage builder using parallel
 
 ```
-parallel --eta python ~/github/mucho-galfit/build_galfit_webpages.py :::: vfids.txt
+ parallel --eta python ~/github/mucho-galfit/build_galfit_webpages.py --oneimage :::: vfids.txt
 ```
 
 This will make the output in `/data-pool/Halpha/html_dev/galfit`
