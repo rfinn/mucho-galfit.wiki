@@ -13,4 +13,6 @@ python ~/github/mucho-galfit/gather_all_output_params.py r > r_failures
 python ~/github/mucho-galfit/gather_all_output_params.py W1 1 > W1_fixedBA_failures
 ```
 
-Didn't note how long this takes.  
+Didn't note how long this takes, but it's fairly quick to run on draco.  Maybe < 2 min.
+
+  
