@@ -97,6 +97,12 @@ From 2024-Mar-05
 |g|| | |
 |r |9:30 PM | | |
 
+From 2024-Jun-04
 
+| Wavelength | Start Time | End Time | Delta |
+|----|----|--|--|
+|W1 | 11:17 AM |   |  min |
+|W3 | | |  min|
+|r |N/A | | |
 
 
