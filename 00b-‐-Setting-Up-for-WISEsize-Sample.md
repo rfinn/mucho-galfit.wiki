@@ -22,6 +22,8 @@
   * unpacks fits images for each wavelength (grz, W1 through W4).
   * moves them to the subdirectory.
   * convert invar images to std image.
+  * generate PSFs for WISE images (we don't current have psfs for grz images).
+    * this is currently using the galaxy RA and DEC, but we could instead use the RA and DEC of the image.
 
 * usage
   * running on draco
