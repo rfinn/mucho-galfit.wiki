@@ -14,15 +14,18 @@
 * output
   * wisesize_main.fits
 
-# setting up galfit
+# setting up galfit with setup_galfit_ws.py
 
-* setup_galfit_ws.py
-  * modifies setup_galfit.py 
+* what is does
+  * modifies `setup_galfit.py` 
   * creates a subdirectory for each galaxy
   * unpacks fits images for each wavelength (grz, W1 through W4).
   * moves them to the subdirectory.
   * convert invar images to std image.
 
+* usage
+  * running on draco
+  * root directory: `/mnt/astrophysics/kconger_wisesize/`
 * input
   * wisesize_main.fits
   * paramfile.txt - in current directory
