@@ -5,6 +5,59 @@
 * The worker scripts are `mask1galaxy.py`, which is stored in the [halphagui repository](https://github.com/rfinn/halphagui).
 
 
+# Workflow for run1maskgroup.py
+
+* imports
+  * halphagui:
+    * `maskwrapper.py`
+    * `mask1galaxy.py`
+    * `imutils.py` 
+
+* procedure
+  * set up dictionaries for pixels scale, psf oversampling, mag ZP, image resolution
+  * also has: minmag2fit and 
+    * guess_mag - this uses the peak of the mag hist from Virgo galaxy sample
+
+* main
+  * starts at `'/mnt/astrophysics/rfinn/muchogalfit-output/'`
+  * takes subdirectory on the command line as `sys.argv[1]`
+  * check that subdirectory exists
+  * move to subdirectory
+  * then opens: 
+```python
+    # read in virgo catalog
+    tablename = 'vf_v2_legacy_ephot.fits'
+    maintablename = 'vf_v2_main.fits'
+    # directory structure on grawp
+    catalogdir='/mnt/astrophysics/rfinn/catalogs/Virgo/v2/'
+    try:
+        
+        etab = Table.read(catalogdir+tablename)
+        maintab = Table.read(catalogdir+maintablename)        
+        
+        aphys = '/mnt/astrophysics/rfinn/'
+    except FileNotFoundError:
+        try:
+            # test to see if running on Virgo VMS or draco
+            catalogdir='/mnt/astrophysics/catalogs/Virgo/v2/'
+            etab = Table.read(catalogdir+tablename)
+            maintab = Table.read(catalogdir+maintablename)        
+            aphys = '/mnt/astrophysics/'        
+        except FileNotFoundError: # 
+            print("ERROR: problem locating astrophysics drive - exiting")
+            sys.exit()
+
+    matchflag = etab['VFID'] == vfid
+    
+    if np.sum(matchflag) < 1:
+        print("ERROR: did not find a matching VFID for ",vfid)
+    matchindex = np.arange(len(etab))[matchflag][0]
+    
+```
+
+
+
+
 
 
 # Create r-band and WISE masks for group images
@@ -71,7 +124,7 @@ Need to write a script to identify missing galaxies.
 * NGC5566_GROUP-custom-image-r.fits
 
 
-# OUTDATED
+# Creating Masks for Full WISEsize Sample
 
 
 # Old Notes for Running from grawp
