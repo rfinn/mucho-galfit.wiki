@@ -13,6 +13,7 @@
 
 * output
   * wisesize_main.fits
+  * currently stored at `/mnt/astrophysics/lsdr9-wisesize/wisesize_main.fits`
 
 # setting up galfit with setup_galfit_ws.py
 
