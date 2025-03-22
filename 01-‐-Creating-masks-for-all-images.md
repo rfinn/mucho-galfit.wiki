@@ -54,6 +54,33 @@
     matchindex = np.arange(len(etab))[matchflag][0]
     
 ```
+  * checks if galaxy is in a group based on JM's ephot table.
+  * gets image, invar image and psf from JM's files.
+  * then calls `get_group_mask(image,bandpass=bandpass,overwrite=True)`
+    * assumes that the r-band mask is made first
+
+* `get_group_mask(image,bandpass=None,overwrite=True)`
+  * defines the mask name from `get_maskname(image)`
+    * one mask for grz images
+    * one mask for WISE images
+    * will reproject the r-band mask for the WISE images
+  * runs `get_rband_mask` if r-band mask doesn't already exist
+
+* `get_rband_mask(image)`
+```python
+def get_rband_mask(image):
+    mask_image = get_maskname(image)
+    m = buildgroupmask(image)
+    m.build_mask()
+    os.rename(m.mask_image,mask_image)
+
+```
+
+* `class buildgroupmask(buildmask):`
+  * set up a bunch of parameters based on the image size and header
+  * then call build_mask
+
+
 
 
 
