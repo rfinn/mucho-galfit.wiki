@@ -1,41 +1,59 @@
 # merging data files
 * KC created a wisesize branch.
-* KC created a mergerNS catalogs script to combine JM's N + S catalogs and combine them into a single table.
-* ~12 galaxies have data in both N and S (not sure how these are selected yet).
-* Creates an object id column: `OBJID00000` through `OBJID14852`.
+* KC created a mergerNS catalogs script ([merge_ns_catalogs.py](https://github.com/rfinn/mucho-galfit/blob/wisesize/merge_ns_catalogs.py)) to combine JM's N + S catalogs and combine them into a single table.
+* A few galaxies have data in both N and S (not sure how these are selected yet).
+* Creates an object id (OBJID) column: `OBJID00000` through `OBJIDxxxxx`, where xxxxx is the length of the combined catalog.
 
 * input
-  * paramfile.txt
-    * contains prefix to use
-    * where to save it
-    * names of N and S catalogs
-    
+  * paramfile.txt --> required variables will be in bold text below
+    * **main_dir (base directory where code is found and outputs will go)**
+    * path_to_scripts (main_dir+path_to_scripts is the path for mucho-galfit code)
+    * path_to_images (main_dir+path_to_images will contain all of the individual OBJIDXXXXX directories)
+    * **data_root_dir (base directory for where JM SGA2025 images are stored)**
+    * tile_path (main_dir+tile_path is the location of tiles.fits, which is needed for unWISE PSF code)
+    * **north_cat_name/south_cat_name (names of north and south catalogs, located in data_root_dir)**
+    * **main_catalog (full path to the main, merged catalog. if does not exist, merge_ns_catalogs.py will generate table and save it here.)**
+    * phot_catalog (full path to the elliptical photometry catalog, TBD.)
+    * [remaining variables contain names of the table columns for such information as objid and objname]
 
 * output
   * wisesize_main.fits
-  * currently stored at `/mnt/astrophysics/lsdr9-wisesize/wisesize_main.fits`
+  * currently being written to `/mnt/astrophysics/lsdr9-wisesize/wisesize_main.fits`
 
 # setting up galfit with setup_galfit_ws.py
 
-* what is does
-  * modifies `setup_galfit.py` 
-  * creates a subdirectory for each galaxy
-  * unpacks fits images for each wavelength (grz, W1 through W4).
-  * moves them to the subdirectory.
-  * convert invar images to std image.
-  * generate PSFs for WISE images (we don't current have psfs for grz images).
-    * this is currently using the galaxy RA and DEC, but we could instead use the RA and DEC of the image.
+* Procedure
+  * modified version `setup_galfit.py` 
+  * for every galaxy:
+    * creates a subdirectory for each galaxy (OBJID00000 through OBJIDxxxxx), placed in main_dir+path_to_images
+    * unpacks fits images for each wavelength (grz, W1 through W4).
+    * moves these and invar images to the subdirectory.
+    * convert invar images to std image.
+    * generates PSFs for WISE images (we don't currently have psfs for grz images -- will not use for GALFIT).
+      * uses RA and DEC of the image to extract coadd IDs for PSFs
 
-* usage
+* Usage
   * running on draco
   * root directory: `/mnt/astrophysics/kconger_wisesize/`
 * input
   * wisesize_main.fits
-  * paramfile.txt - in current directory
-    * contains prefix to use
-    * where to save it
-    * names of N and S catalogs
-    * output directory is specified in paramfile.txt
+  * paramfile.txt --> required variables will be in bold text below
+    * **main_dir (base directory where code is found and outputs will go)**
+    * path_to_scripts (main_dir+path_to_scripts is the path for mucho-galfit code)
+    * **path_to_images (main_dir+path_to_images will contain all of the individual OBJIDXXXXX directories)**
+    * **data_root_dir (base directory for where JM SGA2025 images are stored)**
+    * **tile_path (main_dir+tile_path is the location of tiles.fits, which is needed for unWISE PSF code)**
+    * **north_cat_name/south_cat_name (names of north and south catalogs, located in data_root_dir)**
+    * **main_catalog (full path to the main, merged catalog. if does not exist, merge_ns_catalogs.py will generate table and save it here.)**
+    * phot_catalog (full path to the elliptical photometry catalog, TBD.)
+    * **objid_col (name of objid column in main_catalog)**
+* output
+  * subdirectory for each galaxy, named according to their OBJID
+  * in each subdirectory,
+    * W1-4, grz images
+    * W1-4, grz invar files 
+    * W1-4, grz noise files
+    * W1-4 unWISE PSFs
     
 
 
