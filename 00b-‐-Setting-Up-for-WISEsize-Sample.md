@@ -20,7 +20,7 @@
   * wisesize_main.fits
   * currently being written to `/mnt/astrophysics/lsdr9-wisesize/wisesize_main.fits`
 
-# setting up galfit with setup_galfit_ws.py
+# setting up galfit with [setup_galfit_ws.py](https://github.com/rfinn/mucho-galfit/blob/wisesize/setup_galfit_ws.py)
 
 * Procedure
   * modified version `setup_galfit.py` 
