@@ -23,7 +23,7 @@
 # setting up galfit with [setup_galfit_ws.py](https://github.com/rfinn/mucho-galfit/blob/wisesize/setup_galfit_ws.py)
 
 * Procedure
-  * modified version `setup_galfit.py` 
+  * modified version of `setup_galfit.py` 
   * for every galaxy:
     * creates a subdirectory for each galaxy (OBJID00000 through OBJIDxxxxx), placed in main_dir+path_to_images
     * unpacks fits images for each wavelength (grz, W1 through W4).
