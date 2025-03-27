@@ -1,6 +1,6 @@
 # merging data files with [merge_ns_catalogs.py](https://github.com/rfinn/mucho-galfit/blob/wisesize/merge_ns_catalogs.py)
 * KC created a wisesize branch.
-* KC created a mergerNS catalogs script to combine JM's N + S catalogs and combine them into a single table.
+* KC created a script to combine JM's N + S catalogs and combine them into a single table.
 * A few galaxies have data in both N and S (not sure how these are selected yet).
 * Creates an object id (OBJID) column: `OBJID00000` through `OBJIDxxxxx`, where xxxxx is the length of the combined catalog.
 
