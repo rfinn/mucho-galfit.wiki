@@ -13,12 +13,19 @@
     * tile_path (main_dir+tile_path is the location of tiles.fits, which is needed for unWISE PSF code)
     * **north_cat_name/south_cat_name (names of north and south catalogs, located in data_root_dir)**
     * **main_catalog (full path to the main, merged catalog. if does not exist, merge_ns_catalogs.py will generate table and save it here.)**
-    * phot_catalog (full path to the elliptical photometry catalog, TBD.)
-    * [remaining variables contain names of the table columns for such information as objid and objname]
+    * **phot_catalog (full path to the elliptical photometry catalog, or where we want the placeholder to be written)**
+    * **[remaining variables contain names of the table columns for such information as objid and objname]**
 
 * output
   * wisesize_main.fits
   * currently being written to `/mnt/astrophysics/lsdr9-wisesize/wisesize_main.fits`
+  * if ephot table does not exist, placeholder will be saved to phot_catalog. 
+    * will contain generic flags which treat every galaxy as an isolated "primary" galaxy
+      * group_primary_flag = True
+      * group_mult = 1
+      * group_name = OBJID
+    * run1galfitgroup.py does NOT use ephot group flags -- instead matches RA&DEC of image dimensions with RA&DEC of galaxy centers to find galaxies in the image FOV, then treats every galaxy in the FOV as a Sersic Object in the GALFIT input script.
+
 
 # setting up galfit with [setup_galfit_ws.py](https://github.com/rfinn/mucho-galfit/blob/wisesize/setup_galfit_ws.py)
 
