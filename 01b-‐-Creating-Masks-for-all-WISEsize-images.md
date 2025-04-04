@@ -1,6 +1,8 @@
 
 # Workflow for run1maskgroup.py
 
+### Overview of program
+
 ```
 '''
 GOAL: 
@@ -48,6 +50,39 @@ python ~/github/virgowise/run1galfitgroup.py galname
       in wisesize branch of mucho-galfit
 
 '''
+```
+
+### Input Files
+
+```python
+# first option is for running with wiseSize
+if 'mg_output_wisesize' in cdir:
+    # open paramfile.txt
+    param_file = '/mnt/astrophysics/wisesize/github/mucho-galfit/paramfile.txt'
+    #create dictionary with keyword and values from param textfile
+    param_dict={}
+    with open(param_file) as f:
+        for line in f:
+            try:
+                key = line.split()[0]
+                val = line.split()[1]
+                param_dict[key] = val
+            except:
+                continue
+            
+    MAIN_CATALOG = main_catalog
+    ELLIPSE_CATALOG = None
+    OBJID_COLNAME = 'OBJID'
+
+else:
+    catalogdir='/mnt/astrophysics/catalogs/Virgo/v2/'
+    # read in virgo catalog
+    etablename = 'vf_v2_legacy_ephot.fits'
+    maintablename = 'vf_v2_main.fits'
+
+    MAIN_CATALOG = catalogdir+maintablename
+    ELLIPSE_CATALOG = catalogdir+etablename
+    OBJID_COLNAME = 'VFID'
 ```
 
 * imports
