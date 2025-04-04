@@ -4,7 +4,6 @@
 ### Overview of program
 
 ```
-'''
 GOAL: 
 - this creates a mask for a group image
 - the mask is built from the r-band image
@@ -14,7 +13,7 @@ INPUT:
 - directory of the primary group number comes in as sys.argv[1]
 
 PROCEDURE:
-- load galaxy catalog 
+- load galaxy catalog, which must have RA and DEC columns 
   - vf_v2_main.fits for Virgo
   - wisesize_main.fits for WISEsize
 - get galaxies in FOV
@@ -48,42 +47,6 @@ python ~/github/virgowise/run1galfitgroup.py galname
       wise psfs
     - Kim has script setup_galfit_ws.py that creates these directories.  
       in wisesize branch of mucho-galfit
-
-'''
-```
-
-### Input Files
-The program will now look for the input files for either the WISEsize sample or Virgo sample.  The code looks for the `mg_output_wisesize` directory in the current path, and if it's found, it will try to load the information for WISEsize.
-
-```python
-# first option is for running with wiseSize
-if 'mg_output_wisesize' in cdir:
-    # open paramfile.txt
-    param_file = '/mnt/astrophysics/wisesize/github/mucho-galfit/paramfile.txt'
-    #create dictionary with keyword and values from param textfile
-    param_dict={}
-    with open(param_file) as f:
-        for line in f:
-            try:
-                key = line.split()[0]
-                val = line.split()[1]
-                param_dict[key] = val
-            except:
-                continue
-            
-    MAIN_CATALOG = main_catalog
-    ELLIPSE_CATALOG = None
-    OBJID_COLNAME = 'OBJID'
-
-else:
-    catalogdir='/mnt/astrophysics/catalogs/Virgo/v2/'
-    # read in virgo catalog
-    etablename = 'vf_v2_legacy_ephot.fits'
-    maintablename = 'vf_v2_main.fits'
-
-    MAIN_CATALOG = catalogdir+maintablename
-    ELLIPSE_CATALOG = catalogdir+etablename
-    OBJID_COLNAME = 'VFID'
 ```
 
 * imports
