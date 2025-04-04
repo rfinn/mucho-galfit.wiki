@@ -1,6 +1,55 @@
 
 # Workflow for run1maskgroup.py
 
+```
+'''
+GOAL: 
+- this creates a mask for a group image
+- the mask is built from the r-band image
+- the r-band mask is then reprojected for use with the unWISE images
+
+INPUT:
+- directory of the primary group number comes in as sys.argv[1]
+
+PROCEDURE:
+- load galaxy catalog 
+  - vf_v2_main.fits for Virgo
+  - wisesize_main.fits for WISEsize
+- get galaxies in FOV
+- create a mask
+- remove mask for galaxies in FOV
+  - for virgo, we use JM's ephot catalog to remove any masked pixels within galaxy's
+    ellipse, but we keep the masks for gaia stars.
+  - for WISEsize, as of april 04, 2025, we don't have photometry from JM.  
+    So we can just remove the SExtractor sources that are at each galaxy position.  
+    This won't be perfect, but it will allow us to move forward until SGA2025 is 
+    released.
+
+USAGE:
+This should be run from a directory that contains
+- image
+- noise image
+
+To run:
+Run on r-band first!!!
+
+python ~/github/virgowise/run1galfitgroup.py galname 
+
+- galname (should be the VFID for Virgo and) should correspond to the 
+  subdirectories in 
+  - Virgo: /mnt/astrophysics/rfinn/muchogalfit-output (grawp directory)
+    - each subdirectory has an input file that is created by setup_galfit.py
+  - WISEsize: 
+    - /mnt/astrophysics/wisesize/mg_output_wisesize (draco directory)
+    - /mnt/astrophysics/rfinn/wisesize/mg_output_wisesize (grawp directory)
+    - each directory has grz, W1-W4 images; all invvar images; all std images; 
+      wise psfs
+    - Kim has script setup_galfit_ws.py that creates these directories.  
+      in wisesize branch of mucho-galfit
+
+'''
+```
+
 * imports
   * halphagui:
     * `maskwrapper.py`
