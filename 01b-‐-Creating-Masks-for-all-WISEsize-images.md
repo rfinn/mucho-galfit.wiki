@@ -53,6 +53,7 @@ python ~/github/virgowise/run1galfitgroup.py galname
 ```
 
 ### Input Files
+The program will now look for the input files for either the WISEsize sample or Virgo sample.  The code looks for the `mg_output_wisesize` directory in the current path, and if it's found, it will try to load the information for WISEsize.
 
 ```python
 # first option is for running with wiseSize
