@@ -15,13 +15,13 @@ INPUT:
 PROCEDURE:
 - load galaxy catalog, which must have RA and DEC columns 
   - vf_v2_main.fits for Virgo
-  - wisesize_main.fits for WISEsize
+  - wisesize_main.fits for WISESize
 - get galaxies in FOV
 - create a mask
 - remove mask for galaxies in FOV
   - for virgo, we use JM's ephot catalog to remove any masked pixels within galaxy's
     ellipse, but we keep the masks for gaia stars.
-  - for WISEsize, as of april 04, 2025, we don't have photometry from JM.  
+  - for WISESize, as of april 04, 2025, we don't have photometry from JM.  
     So we can just remove the SExtractor sources that are at each galaxy position.  
     This won't be perfect, but it will allow us to move forward until SGA2025 is 
     released.
@@ -32,21 +32,21 @@ This should be run from a directory that contains
 - noise image
 
 To run:
-Run on r-band first!!!
+Runs on r-band first!!!
 
-python ~/github/virgowise/run1galfitgroup.py galname 
+python ~/github/mucho-galfit/run1galfitgroup.py galname 
 
-- galname (should be the VFID for Virgo and) should correspond to the 
+- galname (should be the VFID for Virgo and WISESize) should correspond to the 
   subdirectories in 
   - Virgo: /mnt/astrophysics/rfinn/muchogalfit-output (grawp directory)
     - each subdirectory has an input file that is created by setup_galfit.py
-  - WISEsize: 
+  - WISESize: 
     - /mnt/astrophysics/wisesize/mg_output_wisesize (draco directory)
     - /mnt/astrophysics/rfinn/wisesize/mg_output_wisesize (grawp directory)
     - each directory has grz, W1-W4 images; all invvar images; all std images; 
       wise psfs
     - Kim has script setup_galfit_ws.py that creates these directories.  
-      in wisesize branch of mucho-galfit
+      located in wisesize branch of mucho-galfit
 ```
 
 * imports
@@ -61,43 +61,14 @@ python ~/github/virgowise/run1galfitgroup.py galname
     * guess_mag - this uses the peak of the mag hist from Virgo galaxy sample
 
 * main
-  * starts at `'/mnt/astrophysics/rfinn/muchogalfit-output/'`
+  * starts at `'/mnt/astrophysics/rfinn/catalogs/Virgo/v2/'` (WISESize: `'/mnt/astrophysics/wisesize/mg_output_wisesize/'`)
   * takes subdirectory on the command line as `sys.argv[1]`
   * check that subdirectory exists
   * move to subdirectory
-  * then opens: 
-```python
-    # read in virgo catalog
-    tablename = 'vf_v2_legacy_ephot.fits'
-    maintablename = 'vf_v2_main.fits'
-    # directory structure on grawp
-    catalogdir='/mnt/astrophysics/rfinn/catalogs/Virgo/v2/'
-    try:
-        
-        etab = Table.read(catalogdir+tablename)
-        maintab = Table.read(catalogdir+maintablename)        
-        
-        aphys = '/mnt/astrophysics/rfinn/'
-    except FileNotFoundError:
-        try:
-            # test to see if running on Virgo VMS or draco
-            catalogdir='/mnt/astrophysics/catalogs/Virgo/v2/'
-            etab = Table.read(catalogdir+tablename)
-            maintab = Table.read(catalogdir+maintablename)        
-            aphys = '/mnt/astrophysics/'        
-        except FileNotFoundError: # 
-            print("ERROR: problem locating astrophysics drive - exiting")
-            sys.exit()
 
-    matchflag = etab['VFID'] == vfid
-    
-    if np.sum(matchflag) < 1:
-        print("ERROR: did not find a matching VFID for ",vfid)
-    matchindex = np.arange(len(etab))[matchflag][0]
-    
-```
-  * checks if galaxy is in a group based on JM's ephot table.
-  * gets image, invar image and psf from JM's files.
+  * Virgo: checks if galaxy is in a group based on JM's ephot table.
+    * WISESize: only checks if ephot exists
+  * gets image, invar image and psf from subdirectories.
   * then calls `get_group_mask(image,bandpass=bandpass,overwrite=True)`
     * assumes that the r-band mask is made first
 
@@ -122,13 +93,6 @@ def get_rband_mask(image):
   * set up a bunch of parameters based on the image size and header
   * then call build_mask
 
-
-
-
-
-
-
-
 # Create r-band and WISE masks for group images
 
 NOTE: as of 2024-Mar-05, all of the primary galaxies are treated the same way.  The masking routine looks for all galaxies in the FOV.
@@ -144,25 +108,42 @@ git pull
 ```
 
 Set up python:
+Virgo:
 ```
 conda activate virgo
 ```
+WISESize:
+```
+conda activate wisesize
+```
 
 Move to output directory:
+Virgo:
 ```
 cd /mnt/astrophysics/muchogalfit-output 
 ```
-
+WISESize:
+```
+cd /mnt/astrophysics/wisesize/mg_output_wisesize
+```
+Virgo:
 ```
 python ~/github/mucho-galfit/parallel/run1maskgroup.py VFID0711
 ```
-
+WISESize
+```
+python ~/github/mucho-galfit/parallel/run1maskgroup.py OBJID16330
+```
 
 ### Run full sample on draco
 NOTE: we need to run this on draco b/c we are query the gaia server to get the positions of the stars on the FOV.
 
 ```
 conda activate virgo
+```
+or
+```
+conda activate wisesize
 ```
 
 ```
@@ -178,22 +159,10 @@ parallel --eta python ~/github/mucho-galfit/parallel/run1maskgroup.py :::: Prima
 ETA: 0s Left: 0 AVG: 0.31s  local:0/6323/100%/0.3s 
 ```
 
-
-
-
-
-
-
-
-
-
-### Missing Galaxies
+### Missing Galaxies (Virgo)
 Need to write a script to identify missing galaxies.
 
 * NGC5566_GROUP-custom-image-r.fits
-
-
-# Creating Masks for Full WISEsize Sample
 
 
 # Old Notes for Running from grawp
