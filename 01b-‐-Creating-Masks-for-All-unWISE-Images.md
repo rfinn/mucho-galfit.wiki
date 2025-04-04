@@ -1,9 +1,3 @@
-# Updating Workflow
-* *Update* the maskwrapper.py code now queries the GAIA catalog for each source.  This means we can no longer run it on grawp because grawp won't allow a web query.
-* Ryan was able to get astrophysics drive mounted on draco, so I will run the masking from there so that the routine can query the gaia catalogs.
-* Need to make sure that the masks will overwrite.
-* The worker scripts are `mask1galaxy.py`, which is stored in the [halphagui repository](https://github.com/rfinn/halphagui).
-
 
 # Workflow for run1maskgroup.py
 
