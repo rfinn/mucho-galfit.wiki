@@ -14,13 +14,10 @@ INPUT:
 
 PROCEDURE:
 - load galaxy catalog, which must have RA and DEC columns 
-  - vf_v2_main.fits for Virgo
   - wisesize_main.fits for WISESize
 - get galaxies in FOV
 - create a mask
 - remove mask for galaxies in FOV
-  - for virgo, we use JM's ephot catalog to remove any masked pixels within galaxy's
-    ellipse, but we keep the masks for gaia stars.
   - for WISESize, as of april 04, 2025, we don't have photometry from JM.  
     So we can just remove the SExtractor sources that are at each galaxy position.  
     This won't be perfect, but it will allow us to move forward until SGA2025 is 
@@ -36,11 +33,8 @@ Runs on r-band first!!!
 
 python ~/github/mucho-galfit/run1galfitgroup.py galname 
 
-- galname (should be the VFID for Virgo and WISESize) should correspond to the 
+- galname (OBJID for WISESize) should correspond to the 
   subdirectories in 
-  - Virgo: /mnt/astrophysics/rfinn/muchogalfit-output (grawp directory)
-    - each subdirectory has an input file that is created by setup_galfit.py
-  - WISESize: 
     - /mnt/astrophysics/wisesize/mg_output_wisesize (draco directory)
     - /mnt/astrophysics/rfinn/wisesize/mg_output_wisesize (grawp directory)
     - each directory has grz, W1-W4 images; all invvar images; all std images; 
@@ -61,13 +55,12 @@ python ~/github/mucho-galfit/run1galfitgroup.py galname
     * guess_mag - this uses the peak of the mag hist from Virgo galaxy sample
 
 * main
-  * starts at `'/mnt/astrophysics/rfinn/catalogs/Virgo/v2/'` (WISESize: `'/mnt/astrophysics/wisesize/mg_output_wisesize/'`)
+  * starts at `'/mnt/astrophysics/wisesize/mg_output_wisesize/'`
   * takes subdirectory on the command line as `sys.argv[1]`
   * check that subdirectory exists
   * move to subdirectory
 
-  * Virgo: checks if galaxy is in a group based on JM's ephot table.
-    * WISESize: only checks if ephot exists
+  * WISESize: checks if ephot exists
   * gets image, invar image and psf from subdirectories.
   * then calls `get_group_mask(image,bandpass=bandpass,overwrite=True)`
     * assumes that the r-band mask is made first
@@ -108,23 +101,15 @@ git pull
 ```
 
 Set up python:
-Virgo:
-```
-conda activate virgo
-```
-WISESize:
 ```
 conda activate wisesize
 ```
 
 Move to output directory:
-
-WISESize:
 ```
 cd /mnt/astrophysics/wisesize/mg_output_wisesize
 ```
 
-WISESize
 ```python
 python ~/github/mucho-galfit/parallel/run1maskgroup.py OBJID16330
 ```
@@ -149,78 +134,11 @@ conda activate wisesize
 ```
 parallel --eta python ~/github/mucho-galfit/parallel/run1maskgroup.py :::: PrimaryDirs.txt 
 ```
-
-### Timing Info 2024-03-05
-* running on all primary galaxies
-* this takes about a half hour (32.7 min) to complete
-
-
+or
 ```
-ETA: 0s Left: 0 AVG: 0.31s  local:0/6323/100%/0.3s 
+parallel --eta python /home/siena.edu/rfinn/github/mucho-galfit/parallel/run1maskgroup.py :::: PrimaryDirs.txt 
 ```
 
-### Missing Galaxies (Virgo)
-Need to write a script to identify missing galaxies.
-
-* NGC5566_GROUP-custom-image-r.fits
-
-
-# Old Notes for Running from grawp
-
-### loading modules
-```
-module load gnu9
-module load Python3
-```
-
-### moving to the directory
-Just updated to run in parallel using ```mksbatchfilemasks.py```
-
-On grawp, the output directory is:
-```
-cd /mnt/astrophysics/rfinn/muchogalfit-output 
-```
-
-The worker code for this is housed in the halphagui repo because it uses the maskwrapper.py program from there.
-
-### Test one galaxy
-
-
-```
-cd /mnt/astrophysics/rfinn/muchogalfit-output 
-```
-
-```
-python3 /home/siena.edu/rfinn/github/halphagui/mask1galaxy.py VFID0748
-```
-
-Had to update code to work around not having ginga...  all good now
-
-### Run a test sample
-
-```
-python3 ~/github/mucho-galfit/parallel/mksbatchfilemasks.py --testsample
-```
-
-Check the script.  If all is ok, then run:
-```
-python3 ~/github/mucho-galfit/parallel/mksbatchfilemasks.py --testsample --submit
-```
-
-### Run full sample
-
-```
-python3 ~/github/mucho-galfit/parallel/mksbatchfilemasks.py --submit
-```
-
-### Clean up log files
-
-```
-mkdir job-masks
-mv job.out.* job-masks/.
-```
-
-
-## Alternate method for running in parallel
-I am not sure what was going wrong, but something seems to be set up differently in the environment when I try to run the code with sbatch.  I executed the program using `parallel` instead.  This is definitely not ideal, especially on the HPC.  Would be better to run with `parallel` on draco, but I first need to be able to mount the astrophysics drive from draco.  I emailed Ryan and Angelo to see if they can tell me how to do that.
-
+### Timing Info 2025-04-07
+* running on subsample of 20 galaxies
+* this takes about 10 seconds!
