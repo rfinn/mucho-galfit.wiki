@@ -19,28 +19,25 @@ python ~/github/mucho-galfit/parallel/run1galfitgroup.py OBJID16330 W3
 cd /mnt/astrophysics/wisesize/mg_output_wisesize_testsample
 ls -d OBJID* > PrimaryDirs.txt
 ```
-* change path_to_image parameter in ~/github/mucho-galfit/paramfile.txt. e.g., 
-  * path_to_images        mg_output_wisesize_testsample/        #output path to image dirs for each galaxy, starting from main_dir
-
-* cd to /mnt/astrophysics/wisesize/mg_output_wisesize_testsample, then run the following:
+* while in test directory, e.g. /mnt/astrophysics/wisesize/mg_output_wisesize_testsample, run the following:
 ```
 conda activate wisesize
 ```
   * For _r_-band
 ```
-parallel --eta python run1galfitgroup_ws.py {} r :::: PrimaryDirs.txt
+parallel --eta python ~/github/mucho-galfit/parallel/run1galfitgroup_ws.py {} r :::: PrimaryDirs.txt
 ```
   * For W1 and W3, 
 
 ```
-parallel --eta python run1galfitgroup_ws.py {} W1 :::: PrimaryDirs.txt
-parallel --eta python run1galfitgroup_ws.py {} W3 :::: PrimaryDirs.txt
+parallel --eta python ~/github/mucho-galfit/parallel/run1galfitgroup_ws.py {} W1 :::: PrimaryDirs.txt
+parallel --eta python ~/github/mucho-galfit/parallel/run1galfitgroup_ws.py {} W3 :::: PrimaryDirs.txt
 ```
   * if running with fixed _r_-band BA values (need r-band output tables first! see next section of wiki),
 
 ```
-parallel --eta python run1galfitgroup_ws.py {} W1 fixBA :::: PrimaryDirs.txt
-parallel --eta python run1galfitgroup_ws.py {} W3 fixBA :::: PrimaryDirs.txt
+parallel --eta python ~/github/mucho-galfit/parallel/run1galfitgroup_ws.py {} W1 fixBA :::: PrimaryDirs.txt
+parallel --eta python ~/github/mucho-galfit/parallel/run1galfitgroup_ws.py {} W3 fixBA :::: PrimaryDirs.txt
 ```
 
 
