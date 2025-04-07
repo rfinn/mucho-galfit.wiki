@@ -1,6 +1,4 @@
-# Gather output for each filter
-
-* note that paramfile.txt 
+# Gather outputs for each filter 
 
 Run this from draco! 
 
