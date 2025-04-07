@@ -37,6 +37,7 @@ parallel --eta python run1galfitgroup_ws.py {} W1 :::: PrimaryDirs.txt
 parallel --eta python run1galfitgroup_ws.py {} W3 :::: PrimaryDirs.txt
 ```
     * if running with fixed r-band BA values,
+
 ```
 parallel --eta python run1galfitgroup_ws.py {} W1 fixBA :::: PrimaryDirs.txt
 parallel --eta python run1galfitgroup_ws.py {} W3 fixBA :::: PrimaryDirs.txt
