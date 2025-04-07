@@ -118,26 +118,26 @@ conda activate wisesize
 ```
 
 Move to output directory:
-Virgo:
-```
-cd /mnt/astrophysics/muchogalfit-output 
-```
+
 WISESize:
 ```
 cd /mnt/astrophysics/wisesize/mg_output_wisesize
 ```
-Virgo:
-```
-python ~/github/mucho-galfit/parallel/run1maskgroup.py VFID0711
-```
+
 WISESize
-```
+```python
 python ~/github/mucho-galfit/parallel/run1maskgroup.py OBJID16330
 ```
 
 ### Run full sample on draco
 NOTE: we need to run this on draco b/c we are query the gaia server to get the positions of the stars on the FOV.
 
+#### Create a list of input directories
+```
+ls -d OBJID* > PrimaryDirs.txt
+```
+
+#### Set up environment and run `parallel`
 ```
 conda activate virgo
 ```
