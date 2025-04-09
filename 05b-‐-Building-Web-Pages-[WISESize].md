@@ -31,7 +31,7 @@ The output, by default, will go to the paramfile.dir html_outdir path
 cd `/mnt/astrophysics/wisesize/wisesize_html/` (or wherever the path is defined in paramfile.txt), then
 
 ```
-python ~/github/mucho-galfit/build_galfit_index.py
+python ~/github/mucho-galfit/build_galfit_index_ws.py
 ```
 
 # For hosting locally:
