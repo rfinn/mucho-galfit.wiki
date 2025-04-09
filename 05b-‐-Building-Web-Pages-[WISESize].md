@@ -28,8 +28,9 @@ The output, by default, will go to the paramfile.dir html_outdir path
 
 
 # Build Index Page
+cd `/mnt/astrophysics/wisesize/wisesize_html/` (or wherever the path is defined in paramfile.txt), then
+
 ```
-cd `/mnt/astrophysics/wisesize/wisesize_html/` (or wherever the path is defined in paramfile.txt)
 python ~/github/mucho-galfit/build_galfit_index.py
 ```
 
