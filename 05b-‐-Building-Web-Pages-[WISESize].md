@@ -1,6 +1,6 @@
 # Build Web Pages
 
-On draco,
+On draco, activate conda env and navigate to the directory with every galaxy subdirectory
 
 ```
 conda activate wisesize
@@ -15,7 +15,7 @@ ls -d OBJID????? > PrimaryDirs.txt
 Then run the webpage builder using parallel
 
 ```
- parallel --eta python ~/github/mucho-galfit/build_galfit_webpages_ws.py --oneimage :::: PrimayDirs.txt
+ parallel --eta python ~/github/mucho-galfit/build_galfit_webpages_ws.py --oneimage :::: PrimaryDirs.txt
 ```
 
 For testing,
@@ -24,27 +24,18 @@ For testing,
  parallel --eta python ~/github/mucho-galfit/build_galfit_webpages_ws.py --oneimage --verbose :::: PrimayDirs.txt
 ```
 
-This will make the output in `/mnt/astrophysics/wisesize/wisesize_html/`
-
-
-
-
-
-
-
-
-
+The output, by default, will go to the paramfile.dir html_outdir path
 
 
 # Build Index Page
 ```
-cd /data-pool/Halpha/html_dev/galfit
+cd `/mnt/astrophysics/wisesize/wisesize_html/` (or wherever the path is defined in paramfile.txt)
 python ~/github/mucho-galfit/build_galfit_index.py
 ```
 
-# Sync to web
-
+# For hosting locally:
+* go to desired local directory in terminal window
 ```
-cd /data-pool/Halpha/html_dev
-rsync -avz galfit fitsxfr.siena.edu:/var/www/html/fits/virgo/.
+rsync -r draco:/mnt/astrophysics/wisesize/wisesize_html .
 ```
+* cd to the directory, then type `open index.html`
