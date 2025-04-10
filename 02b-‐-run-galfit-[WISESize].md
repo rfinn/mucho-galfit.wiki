@@ -1,6 +1,6 @@
 # Overview
 * All primary targets are handled the same way.
-* The worker program is `run1galfitgroup.py`.  
+* The worker program is `run1galfitgroup_ws.py`.  
 
 # Run on a test galaxy on draco
 On draco
@@ -10,7 +10,7 @@ cd /mnt/astrophysics/wisesize/mg_output_wisesize/
 
 ```
 conda activate wisesize
-python ~/github/mucho-galfit/parallel/run1galfitgroup.py OBJID16330 W3
+python ~/github/mucho-galfit/parallel/run1galfitgroup_ws.py OBJID16330 W3
 ```
 # Run a set of test galaxies in parallel on draco
 
