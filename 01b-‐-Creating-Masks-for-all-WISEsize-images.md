@@ -94,7 +94,7 @@ NOTE: as of 2024-Mar-05, all of the primary galaxies are treated the same way.  
 
 Make sure repositories are up to date:
 ```
-cd ~/github/muchogalfit-output
+cd ~/github/mucho-galfit
 git pull
 cd ~/github/halphagui
 git pull
