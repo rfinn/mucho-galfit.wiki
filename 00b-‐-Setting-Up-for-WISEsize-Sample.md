@@ -16,6 +16,8 @@
     * **phot_catalog (full path to the elliptical photometry catalog, or where we want the placeholder to be written)**
     * **[remaining variables contain names of the table columns for such information as objid and objname]**
 
+`python merge_ns_catalogs.py`
+
 * output
   * wisesize_main.fits
   * currently being written to `/mnt/astrophysics/lsdr9-wisesize/wisesize_main.fits`
