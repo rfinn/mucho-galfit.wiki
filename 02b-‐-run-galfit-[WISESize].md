@@ -118,26 +118,16 @@ mkdir W1-jobs
 mv job.out* W1-jobs/.
 ```
 
-doh! forgot to clean up job.out files between W3 and r, so these will be a bit of a mess...
 ### Timing Information
 
-#### From 2024-Mar-05
+#### From 2025-Jun-11 (501 galaxy test on draco)
+
+**r-band run without convolution only!**
 
 | Wavelength | Start Time | End Time | Delta |
 |----|----|--|--|
-|W1 | 9:12 PM | 9:20 PM  | 8 min |
-|W2 |  | | |
-|W3 | 9:22 PM| 9:29 PM| 7 min|
-|W4 || | |
-|g|| | |
-|r |9:30 PM | | |
-
-#### From 2024-Jun-04
-
-This is running with free and fixed BA, so should take twice as long.
-
-| Wavelength | Start Time | End Time | Delta |
-|----|----|--|--|
-|W1 | 11:17 AM |  11:37 AM | 20 min |
-|W3 | 11:39 AM| 11:59 AM| 20 min|
-|r |N/A | | |
+|W1 (free) | 10:56 AM |  10:58 AM | 2 min |
+|W1 (fixed) | 11: AM |  11: AM |  min |
+|W3 (free) | 11:00 AM| 11:02 AM| 2 min|
+|W3 (fixed) | 11: AM| 11: AM|  min|
+|r |10:53 AM | 10:54 AM | 1 min|
