@@ -127,7 +127,7 @@ mv job.out* W1-jobs/.
 | Wavelength | Start Time | End Time | Delta |
 |----|----|--|--|
 |W1 (free) | 10:56 AM |  10:58 AM | 2 min |
-|W1 (fixed) | 11: AM |  11: AM |  min |
+|W1 (fixed) | 11:07 AM |  11:09 AM | 2 min |
 |W3 (free) | 11:00 AM| 11:02 AM| 2 min|
-|W3 (fixed) | 11: AM| 11: AM|  min|
+|W3 (fixed) | 11:09 AM| 11:11 AM| 2 min|
 |r |10:53 AM | 10:54 AM | 1 min|
