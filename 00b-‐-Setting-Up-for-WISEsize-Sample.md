@@ -43,7 +43,7 @@
 
 * Usage
   * running on draco
-  * root directory: `/mnt/astrophysics/kconger_wisesize/`
+  * root directory: `/mnt/astrophysics/wisesize/`
 * input
   * wisesize_main.fits
   * paramfile.txt --> required variables will be in bold text below
