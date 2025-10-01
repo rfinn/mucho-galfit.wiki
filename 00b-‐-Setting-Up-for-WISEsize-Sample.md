@@ -16,6 +16,7 @@
     * **phot_catalog (full path to the elliptical photometry catalog, or where we want the placeholder to be written)**
     * **[remaining variables contain names of the table columns for such information as objid and objname]**
 
+* navigate to mucho-galfit directory, and run:
 `python merge_ns_catalogs.py`
 
 * output
@@ -56,6 +57,10 @@
     * **main_catalog (full path to the main, merged catalog. if does not exist, merge_ns_catalogs.py will generate table and save it here.)**
     * phot_catalog (full path to the elliptical photometry catalog, TBD.)
     * **objid_col (name of objid column in main_catalog)**
+
+* navigate to mucho-galfit directory, and run:
+`python setup_galfit_ws.py`
+
 * output
   * subdirectory for each galaxy, named according to their OBJID
   * in each subdirectory,
@@ -63,6 +68,8 @@
     * W1-4, grz invar files 
     * W1-4, grz noise files
     * W1-4 unWISE PSFs
-    
+    * galsFOV.txt
+    * r-band, WISE masks
+
 
 
