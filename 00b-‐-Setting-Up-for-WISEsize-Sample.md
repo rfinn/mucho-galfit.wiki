@@ -41,6 +41,8 @@
     * convert invar images to std image.
     * generates PSFs for WISE images (we don't currently have psfs for grz images -- will not use for GALFIT).
       * uses RA and DEC of the image to extract coadd IDs for PSFs
+    * converts JM's SGA2025 *maskbits.fits file to r-band and WISE masks
+    * generates galsFOV.txt file comprising galaxies in the primary galaxy's field-of-view
 
 * Usage
   * running on draco
