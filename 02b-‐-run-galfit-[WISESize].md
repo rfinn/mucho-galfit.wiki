@@ -14,12 +14,20 @@ python ~/github/mucho-galfit/parallel/run1galfitgroup_ws.py OBJID16330 W3
 ```
 # Run a set of test galaxies in parallel on draco
 
+## NOTE: can skip this step is PrimaryDirs.txt already exists from running setup_galfit_ws.py in parallel.
 * create PrimaryDirs.txt, which contains a list of each galaxy subdirectory in your test directory. e.g., 
 ```
-cd /mnt/astrophysics/wisesize/mg_output_wisesize_testsample
+cd /mnt/astrophysics/wisesize/output_directory
 ls -d OBJID* > PrimaryDirs.txt
 ```
-* while in test directory, e.g. /mnt/astrophysics/wisesize/mg_output_wisesize_testsample, run the following:
+or
+```
+cd /mnt/astrophysics/wisesize/github/mucho-galfit/utils
+python getprimarydirs.py
+```
+which will write and save PrimaryDirs.txt to output directory from paramfile.txt
+
+* while in test directory, e.g. /mnt/astrophysics/wisesize/output_directory, run the following:
 ```
 conda activate wisesize
 ```
