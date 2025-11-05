@@ -14,7 +14,7 @@ python ~/github/mucho-galfit/parallel/run1galfitgroup_ws.py OBJID16330 W3
 ```
 # Run a set of test galaxies in parallel on draco
 
-## NOTE: can skip this step is PrimaryDirs.txt already exists from running setup_galfit_ws.py in parallel.
+**NOTE: can skip this first step is PrimaryDirs.txt already exists from running setup_galfit_ws.py in parallel.**
 * create PrimaryDirs.txt, which contains a list of each galaxy subdirectory in your test directory. e.g., 
 ```
 cd /mnt/astrophysics/wisesize/output_directory
