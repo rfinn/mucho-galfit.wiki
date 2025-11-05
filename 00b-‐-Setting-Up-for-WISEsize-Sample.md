@@ -30,7 +30,7 @@
     * run1galfitgroup.py does NOT use ephot group flags -- instead matches RA&DEC of image dimensions with RA&DEC of galaxy centers to find galaxies in the image FOV, then treats every galaxy in the FOV as a Sersic Object in the GALFIT input script.
 
 
-# setting up galfit with [setup_galfit_ws.py](https://github.com/rfinn/mucho-galfit/blob/wisesize/setup_galfit_ws.py)
+# setting up galfit with [setup_galfit_ws.py](https://github.com/rfinn/mucho-galfit/blob/wisesize/utils/setup_galfit_ws.py)
 
 * Procedure
   * modified version of `setup_galfit.py` 
@@ -39,7 +39,7 @@
     * unpacks fits images for each wavelength (grz, W1 through W4).
     * moves these and invar images to the subdirectory.
     * convert invar images to std image.
-    * generates PSFs for WISE images (we don't currently have psfs for grz images -- will not use for GALFIT).
+    * generates PSFs for WISE images (SGA2025 has PSFs! will be using those instead).
       * uses RA and DEC of the image to extract coadd IDs for PSFs
     * converts JM's SGA2025 *maskbits.fits file to r-band and WISE masks
     * generates galsFOV.txt file comprising galaxies in the primary galaxy's field-of-view
@@ -60,18 +60,28 @@
     * phot_catalog (full path to the elliptical photometry catalog, TBD.)
     * **objid_col (name of objid column in main_catalog)**
 
-* navigate to mucho-galfit directory, and run:
+## Running in series:
+* navigate to /github/mucho-galfit/utils directory, and run:
 `python setup_galfit_ws.py`
+
+## Running in parallel:
+* navigate to /github/mucho-galfit/utils directory, and run:
+`python getprimarydirs.py`   #this will create PrimaryDirs.txt, which the next line requires to create/reference OBJIDs
+* then, navigate to /github/mucho-galfit/parallel directory, and run:
+`parallel --eta python run1directory.py {} :::: /mnt/astrophysics/wisesize/galfit_20251104/PrimaryDirs.txt`
+    * this assumes that your output destination directory is named galfit_20251104 in the paramfile.txt file
 
 * output
   * subdirectory for each galaxy, named according to their OBJID
   * in each subdirectory,
-    * W1-4, grz images
-    * W1-4, grz invar files 
-    * W1-4, grz noise files
+    * W1-4, griz images as available
+    * W1-4, griz invar files as available
+    * W1-4, griz noise files as available
     * W1-4 unWISE PSFs
     * galsFOV.txt
     * r-band, WISE masks
+    * Legacy optical JPG of galaxy
+
 
 
 
