@@ -5,7 +5,7 @@
 # Run on a test galaxy on draco
 On draco
 ```
-cd /mnt/astrophysics/wisesize/mg_output_wisesize/
+cd /mnt/astrophysics/wisesize/output_directory/
 ```
 
 ```
