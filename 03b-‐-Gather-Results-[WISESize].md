@@ -2,7 +2,7 @@
 
 Run this from draco! 
 
-* navigate to `/mnt/astrophysics/wisesize/mg_output_wisesize`, then run:
+* navigate to `/mnt/astrophysics/wisesize/output_directory`, then run:
 
 ```
 python ~/github/mucho-galfit/gather_all_output_params_ws.py r > r_failures
