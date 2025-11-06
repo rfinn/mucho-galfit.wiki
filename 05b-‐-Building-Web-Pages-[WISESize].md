@@ -21,7 +21,7 @@ Then run the webpage builder using parallel
 For testing,
 
 ```
- parallel --eta python ~/github/mucho-galfit/build_galfit_webpages_ws.py --oneimage OBJID00000 --verbose :::: PrimaryDirs.txt
+ python ~/github/mucho-galfit/build_galfit_webpages_ws.py --oneimage OBJID00000 --verbose
 ```
 
 The output, by default, will go to the paramfile.dir html_outdir path (e.g., `/mnt/astrophysics/wisesize/wisesize_html/`)
