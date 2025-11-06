@@ -4,7 +4,7 @@ On draco, activate conda env and navigate to the directory with every galaxy sub
 
 ```
 conda activate wisesize
-cd /mnt/astrophysics/wisesize/mg_output_wisesize
+cd /mnt/astrophysics/wisesize/output_directory
 ```
 
 * if PrimaryDirs.txt is not already in the directory,
