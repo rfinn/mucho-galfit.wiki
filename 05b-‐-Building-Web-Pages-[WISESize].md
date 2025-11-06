@@ -35,8 +35,13 @@ python ~/github/mucho-galfit/build_galfit_index_ws.py
 ```
 
 # For hosting locally:
+* `cd /mnt/astrophysics/wisesize/`, then compress the directory using
+```
+tar -czvf wisesize_html.tar.gz wisesize_html
+```
 * go to desired local directory in terminal window
 ```
 rsync -r draco:/mnt/astrophysics/wisesize/wisesize_html .
 ```
-* cd to the directory, then type `open index.html`
+* unzip, cd to the directory, then type `open index.html`
+* alternatively, upload to cPanel (herschelimages.ku.edu)
