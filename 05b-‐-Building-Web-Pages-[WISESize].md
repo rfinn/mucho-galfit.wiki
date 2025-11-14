@@ -41,7 +41,7 @@ tar -czvf wisesize_html.tar.gz wisesize_html
 ```
 * go to desired local directory in terminal window
 ```
-rsync -r draco:/mnt/astrophysics/wisesize/wisesize_html .
+rsync -r draco:/mnt/astrophysics/wisesize/wisesize_html.tar.gz .
 ```
 * unzip, cd to the directory, then type `open index.html`
 * alternatively, upload to cPanel (herschelimages.ku.edu)
